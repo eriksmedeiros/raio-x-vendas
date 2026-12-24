@@ -17,9 +17,9 @@ Como lojista, quero enviar minha planilha de vendas e ver o faturamento por mês
 
 **Issues**
 
-1. [Enviar a planilha e receber a confirmação](../issues/us1-1-enviar-planilha.md)
-2. [Processar a planilha em segundo plano](../issues/us1-2-processar-em-segundo-plano.md)
-3. [Mostrar o faturamento por mês](../issues/us1-3-faturamento-por-mes.md)
+1. [Enviar a planilha e receber a confirmação](https://github.com/eriksmedeiros/raio-x-vendas/issues/1)
+2. [Processar a planilha em segundo plano](https://github.com/eriksmedeiros/raio-x-vendas/issues/2)
+3. [Mostrar o faturamento por mês](https://github.com/eriksmedeiros/raio-x-vendas/issues/3)
 
 ## US2: Enviar 100 mil linhas e continuar usando o painel (P1)
 
