@@ -62,12 +62,12 @@ Entradas que a spec não detalha, cada uma ligada à tarefa que a cobre:
 **Arquivos:** `apps/api/src/importacoes/{validar-cabecalho,normalizar-nome}.ts` e seus testes
 **Produz:** `validarCabecalho(caminho: string): Promise<void>`, que lança `ArquivoInvalidoError`; `normalizarNome(nome: string): string`
 
-- [ ] Testes que aceitam: cabeçalho exato com uma linha, BOM, espaços, quebra de linha do Windows e aspas.
-- [ ] Testes que recusam: arquivo vazio, só cabeçalho, ordem trocada, coluna faltando, ponto e vírgula e conteúdo binário.
-- [ ] Teste: a mensagem contém `data,pedido,produto,quantidade,valor_unitario` e a palavra "vírgula".
-- [ ] Teste: `normalizarNome` devolve `março.csv` a partir do nome lido como latin1.
-- [ ] Ver falhar, implementar lendo só o começo do arquivo, ver passar.
-- [ ] Commit: `feat: valida o cabeçalho da planilha`
+- [x] Testes que aceitam: cabeçalho exato com uma linha, BOM, espaços, quebra de linha do Windows e aspas.
+- [x] Testes que recusam: arquivo vazio, só cabeçalho, ordem trocada, coluna faltando, ponto e vírgula e conteúdo binário.
+- [x] Teste: a mensagem contém `data,pedido,produto,quantidade,valor_unitario` e a palavra "vírgula".
+- [x] Teste: `normalizarNome` devolve `março.csv` a partir do nome lido como latin1.
+- [x] Ver falhar, implementar lendo só o começo do arquivo, ver passar.
+- [x] Commit: `feat: valida o cabeçalho da planilha`
 
 ## Tarefa 4: serviço de envio e experimento (com você)
 
