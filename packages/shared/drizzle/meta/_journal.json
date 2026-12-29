@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798507802828,
+      "tag": "0000_cria_importacoes",
+      "breakpoints": true
+    }
+  ]
+}

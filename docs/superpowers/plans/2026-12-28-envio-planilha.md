@@ -41,21 +41,21 @@ Entradas que a spec não detalha, cada uma ligada à tarefa que a cobre:
 ## Tarefa 1: protótipo da tela
 
 - [x] Copiar este plano para `docs/superpowers/plans/` e commitar.
-- [ ] Criar um HTML descartável, fora do Git, com cinco estados: inicial, arquivo escolhido, enviando, na fila e erro.
-- [ ] Conferir em 375 px e 1280 px, com foco visível no teclado e contraste mínimo de 4,5:1.
-- [ ] **Parada:** você aprova a tela e o `X`, ou pede ajustes.
+- [x] Criar um HTML descartável, fora do Git, com cinco estados: inicial, arquivo escolhido, enviando, na fila e erro.
+- [x] Conferir em 375 px e 1280 px, com foco visível no teclado e contraste mínimo de 4,5:1.
+- [x] **Parada:** você aprova a tela e o `X`, ou pede ajustes.
 
 ## Tarefa 2: base do monorepo
 
 **Arquivos:** `package.json`, `docker-compose.yml`, `.env.example`, `.gitignore`, `packages/shared/src/{schema,fila,index}.ts`, `packages/shared/drizzle/`, scaffolds de `apps/api` e `apps/web`, `.github/workflows/ci.yml`
 **Produz:** `importacoes` (tabela), `StatusImportacao`, `FILA_IMPORTACOES = 'importacoes'`, `JobImportacao = { importacaoId: string }`
 
-- [ ] Criar os workspaces e os scripts `build`, `lint`, `test`, `db:generate` e `db:migrate` na raiz.
-- [ ] Compose com volumes e portas só em `127.0.0.1`; Redis com `appendonly yes` e `noeviction`.
-- [ ] Criar o schema da spec e gerar a primeira migration.
-- [ ] CI em cada PR: `npm ci`, build, lint e testes.
-- [ ] Verificar: `docker compose up -d` deixa os dois serviços saudáveis, `npm run db:migrate` cria a tabela, e build e lint passam.
-- [ ] Commit: `chore: configura monorepo, banco, fila e CI`
+- [x] Criar os workspaces e os scripts `build`, `lint`, `test`, `db:generate` e `db:migrate` na raiz.
+- [x] Compose com volumes e portas só em `127.0.0.1`; Redis com `appendonly yes` e `noeviction`.
+- [x] Criar o schema da spec e gerar a primeira migration.
+- [x] CI em cada PR: `npm ci`, build, lint e testes.
+- [x] Verificar: `docker compose up -d` deixa os dois serviços saudáveis, `npm run db:migrate` cria a tabela, e build e lint passam.
+- [x] Commit: `chore: configura monorepo, banco, fila e CI`
 
 ## Tarefa 3: validação do arquivo
 
