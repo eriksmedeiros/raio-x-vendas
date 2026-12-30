@@ -108,9 +108,9 @@ Entradas que a spec não detalha, cada uma ligada à tarefa que a cobre:
 
 ## Tarefa 7: fechar a issue
 
-- [ ] Atualizar o README com requisitos, como rodar e como testar.
-- [ ] Rodar build, lint e testes a partir de uma instalação limpa e revisar o diff completo.
-- [ ] Push e PR com `Closes #1`; mover o cartão para "Em revisão" e conferir o CI.
+- [x] Atualizar o README com requisitos, como rodar e como testar.
+- [x] Rodar build, lint e testes a partir de uma instalação limpa e revisar o diff completo.
+- [x] Push e PR com `Closes #1`; mover o cartão para "Em revisão" e conferir o CI.
 - [ ] **Você** protege a `main` exigindo o CI, lê o diff e faz o merge.
 
 ## Execução
