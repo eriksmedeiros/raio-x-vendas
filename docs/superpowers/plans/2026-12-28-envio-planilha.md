@@ -92,10 +92,10 @@ Entradas que a spec não detalha, cada uma ligada à tarefa que a cobre:
 
 **Arquivos:** `apps/api/src/importacoes/{importacoes.controller,importacoes.module}.ts`
 
-- [ ] `POST /importacoes`, campo `arquivo`, limite de 20 MB, gravação em `uploads/<id>.csv`.
-- [ ] Respostas: 202 com `id`, `nomeArquivo`, `status` e `criadaEm`; 400 inválido ou sem arquivo; 413 acima do limite; 500 banco; 503 fila.
-- [ ] Verificar com `curl` os casos 202, 400, 413 e 503, e conferir no Redis que o job leva só `importacaoId`.
-- [ ] Commit: `feat: adiciona rota de envio da planilha`
+- [x] `POST /importacoes`, campo `arquivo`, limite de 20 MB, gravação em `uploads/<id>.csv`.
+- [x] Respostas: 202 com `id`, `nomeArquivo`, `status` e `criadaEm`; 400 inválido ou sem arquivo; 413 acima do limite; 500 banco; 503 fila.
+- [x] Verificar com `curl` os casos 202, 400, 413 e 503, e conferir no Redis que o job leva só `importacaoId`.
+- [x] Commit: `feat: adiciona rota de envio da planilha`
 
 ## Tarefa 6: tela de envio
 

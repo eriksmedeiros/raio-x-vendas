@@ -1,5 +1,5 @@
 import { FILA_IMPORTACOES } from '@raio-x/shared';
-import { Module } from '@nestjs/common';
+import { Logger, Module } from '@nestjs/common';
 import { MulterModule } from '@nestjs/platform-express';
 import { Queue } from 'bullmq';
 import { drizzle } from 'drizzle-orm/node-postgres';
@@ -17,11 +17,15 @@ import {
 } from './portas.js';
 import { RepositorioPostgres } from './repositorio.js';
 
+const LIMITE_BYTES = 20 * 1024 * 1024;
 const { DATABASE_URL, REDIS_URL, UPLOADS_DIR = '../../uploads' } = process.env;
+
+const logger = new Logger('Importacoes');
 
 @Module({
   imports: [
     MulterModule.register({
+      limits: { fileSize: LIMITE_BYTES },
       storage: diskStorage({
         destination: UPLOADS_DIR,
         filename: (_req, _arquivo, pronto) =>
@@ -38,19 +42,22 @@ const { DATABASE_URL, REDIS_URL, UPLOADS_DIR = '../../uploads' } = process.env;
     },
     {
       provide: RepositorioImportacoes,
-      useFactory: () =>
-        new RepositorioPostgres(
-          drizzle(new pg.Pool({ connectionString: DATABASE_URL })),
-        ),
+      useFactory: () => {
+        const pool = new pg.Pool({ connectionString: DATABASE_URL });
+        // Sem ouvinte, a queda de uma conexão ociosa derruba a API
+        pool.on('error', (erro) => logger.error('Postgres', erro.message));
+        return new RepositorioPostgres(drizzle(pool));
+      },
     },
     {
       provide: FilaImportacoes,
-      useFactory: () =>
-        new FilaBullmq(
-          new Queue(FILA_IMPORTACOES, {
-            connection: { url: REDIS_URL, enableOfflineQueue: false },
-          }),
-        ),
+      useFactory: () => {
+        const fila = new Queue(FILA_IMPORTACOES, {
+          connection: { url: REDIS_URL, enableOfflineQueue: false },
+        });
+        fila.on('error', (erro) => logger.error('Redis', erro.message));
+        return new FilaBullmq(fila);
+      },
     },
   ],
 })
