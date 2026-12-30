@@ -101,10 +101,10 @@ Entradas que a spec não detalha, cada uma ligada à tarefa que a cobre:
 
 **Arquivos:** `apps/web/src/{App,EnvioPlanilha}.tsx`, `apps/web/src/enviar-planilha.ts`, `apps/web/src/estilos.css`, `apps/web/vite.config.ts`
 
-- [ ] Levar o protótipo aprovado para React, com a paleta em variáveis CSS e o proxy `/api`.
-- [ ] Botão desabilitado durante o envio; resultado anunciado para leitores de tela.
-- [ ] Verificar no navegador: sucesso, ponto e vírgula, Redis parado e API parada.
-- [ ] Commit: `feat: adiciona tela de envio`
+- [x] Levar o protótipo aprovado para React, com a paleta em variáveis CSS e o proxy `/api`.
+- [x] Botão desabilitado durante o envio; resultado anunciado para leitores de tela.
+- [x] Verificar no navegador: sucesso, ponto e vírgula, Redis parado e API parada.
+- [x] Commit: `feat: adiciona tela de envio`
 
 ## Tarefa 7: fechar a issue
 
