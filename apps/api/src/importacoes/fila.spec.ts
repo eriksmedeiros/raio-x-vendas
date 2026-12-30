@@ -24,7 +24,9 @@ describe('FilaBullmq', () => {
     let erro: unknown;
 
     void fila.publicar('id-1').catch((e: unknown) => (erro = e));
-    await vi.advanceTimersByTimeAsync(3000);
+    await vi.advanceTimersByTimeAsync(2999);
+    expect(erro).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(1);
     vi.useRealTimers();
 
     expect(erro).toBeInstanceOf(Error);
