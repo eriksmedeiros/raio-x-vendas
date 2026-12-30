@@ -75,18 +75,18 @@ Entradas que a spec não detalha, cada uma ligada à tarefa que a cobre:
 **Produz:** `EnvioService.enviar({ id, nomeArquivo }): Promise<Importacao>` e `FilaIndisponivelError`
 **Usa:** `RepositorioImportacoes.criar` e `.marcarFalha(id, motivo)`, `FilaImportacoes.publicar(id)`, `Armazenamento.caminho(id)` e `.remover(id)`
 
-- [ ] Eu escrevo as portas, os adaptadores sem proteção contra falha e os testes do caminho feliz: grava antes de publicar, job só com o id, `jobId` igual ao id, arquivo inválido não grava nem publica e é apagado.
-- [ ] **Você escreve** `enviar` até esses testes passarem.
-- [ ] Experimento: parar o Redis, enviar e observar a resposta e a linha presa em `na_fila`. Testar também a API subindo com o Redis já parado.
-- [ ] Eu escrevo os testes de falha:
+- [x] Eu escrevo as portas, os adaptadores sem proteção contra falha e os testes do caminho feliz: grava antes de publicar, job só com o id, `jobId` igual ao id, arquivo inválido não grava nem publica e é apagado.
+- [x] **Você escreve** `enviar` até esses testes passarem.
+- [x] Experimento: parar o Redis, enviar e observar a resposta e a linha presa em `na_fila`. Testar também a API subindo com o Redis já parado.
+- [x] Eu escrevo os testes de falha:
   - fila fora do ar marca `falhou`, apaga o arquivo e lança `FilaIndisponivelError`
   - se `marcarFalha` também falhar, o erro continua sendo `FilaIndisponivelError`
   - falha no banco não publica e apaga o arquivo
   - `publicar` rejeita após 3 segundos se a fila não responder
-- [ ] **Você escreve** o tratamento de falha em `enviar`; eu ponho o limite de 3 segundos e `enableOfflineQueue: false` no adaptador.
-- [ ] Repetir o experimento: falha em até cerca de 3 segundos e linha como `falhou`.
+- [x] **Você escreve** o tratamento de falha em `enviar`; eu ponho o limite de 3 segundos e `enableOfflineQueue: false` no adaptador.
+- [x] Repetir o experimento: falha em até cerca de 3 segundos e linha como `falhou`.
 - [ ] Eu registro previsão e resultado em `docs/aprendizado.md`; **a explicação é sua**.
-- [ ] Commit: `feat: registra a importação e cria o job`
+- [x] Commit: `feat: registra a importação e cria o job`
 
 ## Tarefa 5: rota de envio
 
